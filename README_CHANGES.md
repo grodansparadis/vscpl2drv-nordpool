@@ -7,6 +7,10 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- Manual: the Windows archive holds the curl, expat and zlib DLLs and the C++ runtime (not OpenSSL or pthreads)
+
+## v26.12.2 - 2026-12-17
+
 The first version.
 
 - Fetches the day-ahead electricity prices of a price area once a day, from Nord Pool (no key) or the ENTSO-E Transparency Platform (security token): today's prices at start, tomorrow's from the fetch time (default 13:00 CET) until they are published. Preliminary Nord Pool prices are fetched again until final

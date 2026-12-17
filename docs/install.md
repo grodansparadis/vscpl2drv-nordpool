@@ -52,7 +52,7 @@ macOS has libcurl.
 
 ## Windows
 
-Unpack the zip archive, for example in `C:\Program Files\vscp\drivers\level2`. Keep the DLLs from the archive (curl, OpenSSL, expat, pthreads) in the same folder as `vscpl2drv-nordpool.dll`. A sample configuration is in `config\nordpool.json`.
+Unpack the zip archive, for example in `C:\Program Files\vscp\drivers\level2`. Keep the DLLs from the archive (curl, expat, zlib and the C++ runtime) in the same folder as `vscpl2drv-nordpool.dll`. A sample configuration is in `config\nordpool.json`.
 
 ## Add the driver to the daemon
 
