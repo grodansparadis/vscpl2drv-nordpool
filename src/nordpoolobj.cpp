@@ -140,8 +140,8 @@ dayStats(const prices::Day &day, double &lo, double &hi, double &avg)
   lo = hi = day.periods.front().price;
   double sum = 0;
   for (const auto &p : day.periods) {
-    lo = std::min(lo, p.price);
-    hi = std::max(hi, p.price);
+    lo = (std::min)(lo, p.price);
+    hi = (std::max)(hi, p.price);
     sum += p.price;
   }
   avg = sum / static_cast<double>(day.periods.size());
@@ -420,8 +420,8 @@ CNordPoolObj::doLoadConfig(const std::string &pathArg)
     }
     m_fetchMinute = hh * 60 + mm;
 
-    m_retry          = std::max(10, m_j_config.value("retry-interval", m_retry));
-    m_timeout        = std::max(5, m_j_config.value("timeout", m_timeout));
+    m_retry          = (std::max)(10, m_j_config.value("retry-interval", m_retry));
+    m_timeout        = (std::max)(5, m_j_config.value("timeout", m_timeout));
     m_bSendPublished = m_j_config.value("send-published", m_bSendPublished);
     m_bSendAtStart   = m_j_config.value("send-at-start", m_bSendAtStart);
     m_mdfUrl         = m_j_config.value("mdf-url", std::string());
@@ -815,7 +815,7 @@ CNordPoolObj::handleLevel2Protocol(uint16_t vscpType, const uint8_t *pdata, uint
 
   if (VSCP2_TYPE_PROTOCOL_READ_REGISTER == vscpType) {
     unsigned count = (size >= 22) ? ((pdata[20] << 8) | pdata[21]) : 1;
-    count          = std::min(std::max(count, 1u), 508u);
+    count          = (std::min)((std::max)(count, 1u), 508u);
     for (unsigned i = 0; i < count; i++) {
       data.push_back(readRegister(reg + i));
     }
@@ -886,7 +886,7 @@ CNordPoolObj::handleLevel1Protocol(uint16_t vscpType, const uint8_t *pdata, uint
       }
       const uint16_t page       = static_cast<uint16_t>((pdata[1] << 8) | pdata[2]);
       const uint8_t offset      = pdata[3];
-      const unsigned count      = std::min(static_cast<unsigned>(size) - 4u, 4u);
+      const unsigned count      = (std::min)(static_cast<unsigned>(size) - 4u, 4u);
       std::vector<uint8_t> data = { 0, static_cast<uint8_t>(page >> 8), static_cast<uint8_t>(page & 0xff), offset };
       for (unsigned i = 0; i < count; i++) {
         data.push_back(writeLevel1Register(page, static_cast<uint8_t>(offset + i), pdata[4 + i]));
@@ -1041,7 +1041,7 @@ CNordPoolObj::readRegister(uint32_t reg)
       case 3:
         return static_cast<uint8_t>(day.date.day);
       default:
-        return static_cast<uint8_t>(std::min<size_t>(day.periods.size(), 255));
+        return static_cast<uint8_t>((std::min<size_t>)(day.periods.size(), 255));
     }
   }
   if (reg >= 0x28 && reg <= 0x3F) {

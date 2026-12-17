@@ -611,13 +611,13 @@ std::vector<uint8_t>
 priceEventData(uint8_t index, double perMWh, const Coding &c, int currency, int64_t start, int length)
 {
   const double price = codedPrice(perMWh, c);
-  int decimals       = std::min(std::max(c.decimals, 0), 7);
+  int decimals       = (std::min)((std::max)(c.decimals, 0), 7);
   int64_t value      = static_cast<int64_t>(std::llround(price * std::pow(10.0, decimals)));
   while ((value > 8388607 || value < -8388608) && decimals > 0) {
     decimals--;
     value = static_cast<int64_t>(std::llround(price * std::pow(10.0, decimals)));
   }
-  value = std::min<int64_t>(std::max<int64_t>(value, -8388608), 8388607);
+  value = (std::min<int64_t>)((std::max<int64_t>)(value, -8388608), 8388607);
   const uint32_t v24 = static_cast<uint32_t>(value) & 0xffffff;
 
   const int64_t secondOfDay = ((start % 86400) + 86400) % 86400;
@@ -646,7 +646,7 @@ publishedEventData(uint8_t index, const Day &day)
   data[2] = static_cast<uint8_t>(day.date.year & 0xff);
   data[3] = static_cast<uint8_t>(day.date.month);
   data[4] = static_cast<uint8_t>(day.date.day);
-  data[5] = static_cast<uint8_t>(std::min<size_t>(day.periods.size(), 255));
+  data[5] = static_cast<uint8_t>((std::min<size_t>)(day.periods.size(), 255));
   data[6] = static_cast<uint8_t>((length >= 3600) ? 0x80 : 0);
   return data;
 }
