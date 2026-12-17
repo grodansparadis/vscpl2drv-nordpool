@@ -1,0 +1,5084 @@
+{
+  "module": {
+    "name": "vscpl2drv-nordpool",
+    "copyright": "(C) Ake Hedman, the VSCP project 2026",
+    "level": 2,
+    "model": "A",
+    "version": "26.12.0",
+    "changed": "2026-12-17",
+    "buffersize": 512,
+    "description": [
+      {
+        "en": "VSCP Level II driver that fetches day-ahead electricity prices from Nord Pool or ENTSO-E, sends the price when each price period starts (CLASS1.ENERGY_STATUS) and keeps today's and tomorrow's prices in registers."
+      }
+    ],
+    "infourl": [
+      {
+        "en": "https://grodansparadis.github.io/vscpl2drv-nordpool"
+      }
+    ],
+    "manufacturer": {
+      "name": "the VSCP project",
+      "address": {
+        "street": "Brattbergavägen 17",
+        "city": "Los",
+        "town": "",
+        "region": "",
+        "postcode": "82770",
+        "state": "",
+        "country": "Sweden"
+      },
+      "telephone": [],
+      "email": [
+        {
+          "address": "info@vscp.org",
+          "description": [
+            {
+              "en": "General email"
+            }
+          ]
+        }
+      ],
+      "web": [
+        {
+          "address": "https://www.vscp.org",
+          "description": [
+            {
+              "en": "VSCP"
+            }
+          ]
+        }
+      ]
+    },
+    "boot": {
+      "algorithm": 0,
+      "blocksize": 0,
+      "blockcount": 0
+    },
+    "files": [
+      {
+        "picture": []
+      },
+      {
+        "video": []
+      },
+      {
+        "manual": [
+          {
+            "name": "Manual",
+            "path": "https://grodansparadis.github.io/vscpl2drv-nordpool",
+            "format": "html",
+            "language": "en",
+            "date": "2026-12-17",
+            "description": [
+              {
+                "en": "Documentation"
+              }
+            ]
+          },
+          {
+            "name": "Manual (PDF)",
+            "path": "https://github.com/grodansparadis/vscpl2drv-nordpool/releases/download/docs-latest/vscpl2drv-nordpool.pdf",
+            "format": "pdf",
+            "language": "en",
+            "date": "2026-12-17",
+            "description": [
+              {
+                "en": "The whole manual as a PDF"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "registers": [
+      {
+        "name": "Status",
+        "page": 0,
+        "offset": 0,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Bit 0: today's prices are there. Bit 1: tomorrow's prices are there. Bit 2: today's are final. Bit 3: tomorrow's are final. Bit 7: the last fetch failed."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Source",
+        "page": 0,
+        "offset": 1,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "0 = Nord Pool, 1 = ENTSO-E."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Currency MSB",
+        "page": 0,
+        "offset": 2,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Currency of the prices, ISO 4217 numeric code, MSB (752 = SEK, 978 = EUR)."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Currency LSB",
+        "page": 0,
+        "offset": 3,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Currency of the prices, ISO 4217 numeric code, LSB."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Coding",
+        "page": 0,
+        "offset": 4,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Bits 7-6: unit (0 = kWh, 1 = MWh). Bits 2-0: number of decimals of the prices."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Period length",
+        "page": 0,
+        "offset": 5,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Length of a price period in minutes: 15 or 60."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Index",
+        "page": 0,
+        "offset": 6,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Data byte 0 of the events (configuration 'index')."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Nickname",
+        "page": 0,
+        "offset": 7,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Nickname for Level I register access (configuration 'nickname')."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Area 0",
+        "page": 0,
+        "offset": 8,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Price area, ASCII, zero padded, byte 0 (e.g. SE3)."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Area 1",
+        "page": 0,
+        "offset": 9,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Price area, ASCII, zero padded, byte 1 (e.g. SE3)."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Area 2",
+        "page": 0,
+        "offset": 10,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Price area, ASCII, zero padded, byte 2 (e.g. SE3)."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Area 3",
+        "page": 0,
+        "offset": 11,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Price area, ASCII, zero padded, byte 3 (e.g. SE3)."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Area 4",
+        "page": 0,
+        "offset": 12,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Price area, ASCII, zero padded, byte 4 (e.g. SE3)."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Area 5",
+        "page": 0,
+        "offset": 13,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Price area, ASCII, zero padded, byte 5 (e.g. SE3)."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Area 6",
+        "page": 0,
+        "offset": 14,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Price area, ASCII, zero padded, byte 6 (e.g. SE3)."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Area 7",
+        "page": 0,
+        "offset": 15,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Price area, ASCII, zero padded, byte 7 (e.g. SE3)."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Current period",
+        "page": 0,
+        "offset": 20,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Number of the current period in today's prices, from 0 (0xFF when there is none)."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today year MSB",
+        "page": 0,
+        "offset": 24,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Delivery day of today's prices: year, MSB."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today year LSB",
+        "page": 0,
+        "offset": 25,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Delivery day of today's prices: year, LSB."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today month",
+        "page": 0,
+        "offset": 26,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Delivery day of today's prices: month (1-12)."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today day",
+        "page": 0,
+        "offset": 27,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Delivery day of today's prices: day (1-31)."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today periods",
+        "page": 0,
+        "offset": 28,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Number of today's price periods (92, 96 or 100 quarter hours; 23, 24 or 25 hours)."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow year MSB",
+        "page": 0,
+        "offset": 32,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Delivery day of tomorrow's prices: year, MSB."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow year LSB",
+        "page": 0,
+        "offset": 33,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Delivery day of tomorrow's prices: year, LSB."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow month",
+        "page": 0,
+        "offset": 34,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Delivery day of tomorrow's prices: month (1-12)."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow day",
+        "page": 0,
+        "offset": 35,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Delivery day of tomorrow's prices: day (1-31)."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow periods",
+        "page": 0,
+        "offset": 36,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Number of tomorrow's price periods (0 before they are published)."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      }
+    ],
+    "remotevars": [
+      {
+        "name": "Current price",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 16,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "The price of the current period. A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today lowest",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 40,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Lowest price today. A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today highest",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 44,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Highest price today. A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today average",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 48,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Average price today. A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow lowest",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 52,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Lowest price tomorrow. A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow highest",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 56,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Highest price tomorrow. A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow average",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 60,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Average price tomorrow. A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Last fetch",
+        "type": "uint32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 64,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Time of the last successful fetch, seconds since 1970-01-01 UTC."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 0",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4096,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 0 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 1",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4100,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 1 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 2",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4104,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 2 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 3",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4108,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 3 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 4",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4112,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 4 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 5",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4116,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 5 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 6",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4120,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 6 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 7",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4124,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 7 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 8",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4128,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 8 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 9",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4132,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 9 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 10",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4136,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 10 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 11",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4140,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 11 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 12",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4144,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 12 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 13",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4148,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 13 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 14",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4152,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 14 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 15",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4156,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 15 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 16",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4160,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 16 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 17",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4164,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 17 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 18",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4168,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 18 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 19",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4172,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 19 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 20",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4176,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 20 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 21",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4180,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 21 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 22",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4184,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 22 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 23",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4188,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 23 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 24",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4192,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 24 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 25",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4196,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 25 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 26",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4200,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 26 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 27",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4204,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 27 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 28",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4208,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 28 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 29",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4212,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 29 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 30",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4216,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 30 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 31",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4220,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 31 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 32",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4224,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 32 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 33",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4228,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 33 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 34",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4232,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 34 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 35",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4236,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 35 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 36",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4240,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 36 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 37",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4244,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 37 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 38",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4248,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 38 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 39",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4252,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 39 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 40",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4256,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 40 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 41",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4260,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 41 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 42",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4264,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 42 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 43",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4268,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 43 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 44",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4272,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 44 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 45",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4276,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 45 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 46",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4280,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 46 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 47",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4284,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 47 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 48",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4288,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 48 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 49",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4292,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 49 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 50",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4296,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 50 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 51",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4300,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 51 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 52",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4304,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 52 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 53",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4308,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 53 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 54",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4312,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 54 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 55",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4316,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 55 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 56",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4320,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 56 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 57",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4324,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 57 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 58",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4328,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 58 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 59",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4332,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 59 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 60",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4336,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 60 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 61",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4340,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 61 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 62",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4344,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 62 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 63",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4348,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 63 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 64",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4352,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 64 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 65",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4356,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 65 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 66",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4360,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 66 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 67",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4364,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 67 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 68",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4368,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 68 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 69",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4372,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 69 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 70",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4376,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 70 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 71",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4380,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 71 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 72",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4384,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 72 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 73",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4388,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 73 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 74",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4392,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 74 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 75",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4396,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 75 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 76",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4400,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 76 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 77",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4404,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 77 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 78",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4408,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 78 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 79",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4412,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 79 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 80",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4416,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 80 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 81",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4420,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 81 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 82",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4424,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 82 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 83",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4428,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 83 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 84",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4432,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 84 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 85",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4436,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 85 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 86",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4440,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 86 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 87",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4444,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 87 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 88",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4448,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 88 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 89",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4452,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 89 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 90",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4456,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 90 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 91",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4460,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 91 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 92",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4464,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 92 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 93",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4468,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 93 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 94",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4472,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 94 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 95",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4476,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 95 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 96",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4480,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 96 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 97",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4484,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 97 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 98",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4488,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 98 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Today price 99",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4492,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Today's price of period 99 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 0",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4608,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 0 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 1",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4612,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 1 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 2",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4616,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 2 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 3",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4620,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 3 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 4",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4624,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 4 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 5",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4628,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 5 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 6",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4632,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 6 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 7",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4636,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 7 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 8",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4640,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 8 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 9",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4644,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 9 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 10",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4648,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 10 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 11",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4652,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 11 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 12",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4656,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 12 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 13",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4660,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 13 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 14",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4664,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 14 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 15",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4668,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 15 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 16",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4672,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 16 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 17",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4676,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 17 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 18",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4680,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 18 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 19",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4684,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 19 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 20",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4688,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 20 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 21",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4692,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 21 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 22",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4696,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 22 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 23",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4700,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 23 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 24",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4704,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 24 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 25",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4708,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 25 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 26",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4712,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 26 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 27",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4716,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 27 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 28",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4720,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 28 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 29",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4724,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 29 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 30",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4728,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 30 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 31",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4732,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 31 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 32",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4736,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 32 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 33",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4740,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 33 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 34",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4744,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 34 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 35",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4748,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 35 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 36",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4752,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 36 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 37",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4756,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 37 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 38",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4760,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 38 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 39",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4764,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 39 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 40",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4768,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 40 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 41",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4772,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 41 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 42",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4776,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 42 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 43",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4780,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 43 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 44",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4784,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 44 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 45",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4788,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 45 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 46",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4792,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 46 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 47",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4796,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 47 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 48",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4800,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 48 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 49",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4804,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 49 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 50",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4808,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 50 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 51",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4812,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 51 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 52",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4816,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 52 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 53",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4820,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 53 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 54",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4824,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 54 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 55",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4828,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 55 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 56",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4832,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 56 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 57",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4836,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 57 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 58",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4840,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 58 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 59",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4844,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 59 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 60",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4848,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 60 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 61",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4852,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 61 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 62",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4856,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 62 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 63",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4860,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 63 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 64",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4864,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 64 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 65",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4868,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 65 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 66",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4872,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 66 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 67",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4876,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 67 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 68",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4880,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 68 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 69",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4884,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 69 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 70",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4888,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 70 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 71",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4892,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 71 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 72",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4896,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 72 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 73",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4900,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 73 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 74",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4904,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 74 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 75",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4908,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 75 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 76",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4912,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 76 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 77",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4916,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 77 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 78",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4920,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 78 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 79",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4924,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 79 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 80",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4928,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 80 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 81",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4932,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 81 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 82",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4936,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 82 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 83",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4940,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 83 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 84",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4944,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 84 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 85",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4948,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 85 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 86",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4952,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 86 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 87",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4956,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 87 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 88",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4960,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 88 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 89",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4964,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 89 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 90",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4968,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 90 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 91",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4972,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 91 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 92",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4976,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 92 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 93",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4980,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 93 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 94",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4984,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 94 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 95",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4988,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 95 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 96",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4992,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 96 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 97",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4996,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 97 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 98",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 5000,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 98 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Tomorrow price 99",
+        "type": "int32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 5004,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Tomorrow's price of period 99 (from midnight CET/CEST). A price is a 32-bit signed integer, MSB first, with the decimals of register 0x04 in the currency of registers 0x02-0x03 per the unit of register 0x04; 0x80000000 means no price."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-nordpool/#/registers"
+          }
+        ]
+      }
+    ],
+    "dmatrix": {
+      "level": 2,
+      "start-page": 0,
+      "start-offset": 0,
+      "rowcount": 0,
+      "rowsize": 0,
+      "action": []
+    },
+    "events": [
+      {
+        "name": "Energy price",
+        "class": 108,
+        "type": 1,
+        "priority": 3,
+        "dir": "out",
+        "description": [
+          {
+            "en": "CLASS1.ENERGY_STATUS, Type=1. Sent when a price period starts, and when the driver starts."
+          }
+        ],
+        "data": [
+          {
+            "name": "index",
+            "offset": 0,
+            "description": [
+              {
+                "en": "Index (configuration 'index')."
+              }
+            ]
+          },
+          {
+            "name": "coding",
+            "offset": 1,
+            "description": [
+              {
+                "en": "Bits 7-6: unit (0 = kWh, 1 = MWh). Bits 2-0: decimals."
+              }
+            ]
+          },
+          {
+            "name": "price",
+            "offset": 2,
+            "description": [
+              {
+                "en": "Price, 24-bit signed integer, MSB first (bytes 2-4)."
+              }
+            ]
+          },
+          {
+            "name": "currency",
+            "offset": 5,
+            "description": [
+              {
+                "en": "ISO 4217 numeric currency code, MSB first (bytes 5-6)."
+              }
+            ]
+          },
+          {
+            "name": "period",
+            "offset": 7,
+            "description": [
+              {
+                "en": "Bit 7: period length (0 = 15 minutes, 1 = 60 minutes). Bits 6-0: number of the period in the UTC day."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Energy prices published",
+        "class": 108,
+        "type": 2,
+        "priority": 3,
+        "dir": "out",
+        "description": [
+          {
+            "en": "CLASS1.ENERGY_STATUS, Type=2. Sent when the prices of a delivery day have been fetched."
+          }
+        ],
+        "data": [
+          {
+            "name": "index",
+            "offset": 0,
+            "description": [
+              {
+                "en": "Index (configuration 'index')."
+              }
+            ]
+          },
+          {
+            "name": "year",
+            "offset": 1,
+            "description": [
+              {
+                "en": "Delivery day: year, MSB first (bytes 1-2)."
+              }
+            ]
+          },
+          {
+            "name": "month",
+            "offset": 3,
+            "description": [
+              {
+                "en": "Delivery day: month (1-12)."
+              }
+            ]
+          },
+          {
+            "name": "day",
+            "offset": 4,
+            "description": [
+              {
+                "en": "Delivery day: day (1-31)."
+              }
+            ]
+          },
+          {
+            "name": "periods",
+            "offset": 5,
+            "description": [
+              {
+                "en": "Number of price periods of the day."
+              }
+            ]
+          },
+          {
+            "name": "length",
+            "offset": 6,
+            "description": [
+              {
+                "en": "Bit 7: period length (0 = 15 minutes, 1 = 60 minutes)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Read/write response",
+        "class": 1024,
+        "type": 3,
+        "priority": 3,
+        "dir": "out",
+        "description": [
+          {
+            "en": "CLASS2.PROTOCOL, Type=3. Answer to a Level II register read or write."
+          }
+        ],
+        "data": []
+      },
+      {
+        "name": "Read register",
+        "class": 1024,
+        "type": 1,
+        "priority": 3,
+        "dir": "in",
+        "description": [
+          {
+            "en": "CLASS2.PROTOCOL, Type=1. Reads up to 508 registers."
+          }
+        ],
+        "data": []
+      },
+      {
+        "name": "Write register",
+        "class": 1024,
+        "type": 2,
+        "priority": 3,
+        "dir": "in",
+        "description": [
+          {
+            "en": "CLASS2.PROTOCOL, Type=2. Writes registers (only the user id and page select can be written)."
+          }
+        ],
+        "data": []
+      }
+    ],
+    "alarm": []
+  }
+}

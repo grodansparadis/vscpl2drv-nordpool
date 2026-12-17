@@ -1,0 +1,27 @@
+{
+  "source": "nordpool",
+  "area": "SE3",
+  "currency": "SEK",
+  "token": "",
+  "resolution": 15,
+  "unit": "kWh",
+  "decimals": 5,
+  "price-factor": 1.0,
+  "price-offset": 0.0,
+  "index": 0,
+  "fetch-time": "13:00",
+  "retry-interval": 600,
+  "timeout": 30,
+  "send-published": true,
+  "send-at-start": true,
+  "mdf-url": "",
+  "logging": {
+    "file-enable-log": true,
+    "file-log-level": "info",
+    "file-path": "/var/log/vscp/vscpl2drv-nordpool.log",
+    "file-max-size": 5242880,
+    "file-max-files": 7,
+    "console-enable-log": false,
+    "console-log-level": "info"
+  }
+}
