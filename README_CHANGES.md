@@ -7,6 +7,7 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- Docs: install with apt from the VSCP apt repository, https://apt.vscp.org
 - Manual: the Windows archive holds the curl, expat and zlib DLLs and the C++ runtime (not OpenSSL or pthreads)
 
 ## v26.12.2 - 2026-12-17
