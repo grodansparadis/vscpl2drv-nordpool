@@ -3,7 +3,7 @@
 # Build instructions for vscpl2drv-nordpool, the VSCP Level II driver for Nord Pool and
 # ENTSO-E day-ahead electricity prices.
 #
-# Copyright (C) 2000-2026 Åke Hedman and contributors, the VSCP Project
+# Copyright (C) 2000-2027 Åke Hedman and contributors, the VSCP Project
 #
 # SPDX-License-Identifier: MIT
 #
